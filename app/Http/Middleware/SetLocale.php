@@ -11,7 +11,7 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $supportedLocales = ['en', 'es'];
+        $supportedLocales = ['en', 'es', 'eu'];
         
         if ($request->session()->has('locale')) {
             $locale = $request->session()->get('locale');

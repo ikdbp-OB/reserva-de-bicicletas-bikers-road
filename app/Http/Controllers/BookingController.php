@@ -12,7 +12,6 @@ class BookingController extends Controller
     public function index()
     {
         $bookings = Booking::with('bike')->where('user_id', Auth::id())->orderBy('created_at', 'desc')->get();
-        $bookings->load('bike');
         return view('bookings.index', compact('bookings'));
     }
 
